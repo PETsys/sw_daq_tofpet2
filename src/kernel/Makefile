@@ -7,7 +7,8 @@ endif
 
 obj-m := psdaq.o
 
-path := $(shell uname -r)
+# path is the kernel release to build against, and defaults to the running kernel.
+path ?= $(shell uname -r)
 
 all:
 	make -C /lib/modules/$(path)/build M=$(shell pwd)  modules
